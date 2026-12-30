@@ -1,6 +1,6 @@
 # <img src="public/icon.svg" width="28" alt=""> Footnote
 
-Formerly DocuMind. The repository and the demo address keep the old name so existing links work.
+Formerly DocuMind. The demo address keeps the old name so existing links work.
 
 Question answering over documentation, built **evaluation-first**: the question set and the metrics came before the pipeline, so every design choice is measured instead of guessed. Answers cite their source passage, and questions the docs do not cover are refused.
 
