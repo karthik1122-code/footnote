@@ -61,7 +61,7 @@ if (!still) {
   const qs = board.questions.filter(q => q.ranks); let now = board.methods.length - 1;
   const bars = qs.map((q, i) => { const b = el('button'); b.type = 'button'; b.style.setProperty('--d', `${i * .012}s`); const tell = () => { const r = q.ranks[now]; $('say').textContent = `${q.question} ${r === 1 ? 'Found first.' : r ? `Found at number ${r}.` : 'Not in the first 20.'}`; }; b.onpointerenter = b.onfocus = b.onclick = tell; $('grid').append(b); return b; });
   const draw = () => {
-    qs.forEach((q, i) => { const r = q.ranks[now], b = bars[i]; b.style.setProperty('--h', r === 1 ? '100%' : r && r <= 3 ? '70%' : r && r <= 5 ? '44%' : r ? '20%' : '6%'); b.style.setProperty('--c', r === 1 ? '#f4c542' : r && r <= 3 ? '#86b09a' : '#2f6049'); b.setAttribute('aria-label', `${q.question} ${r ? `Rank ${r}` : 'Not found'}`); });
+    qs.forEach((q, i) => { const r = q.ranks[now], b = bars[i]; b.style.setProperty('--h', r === 1 ? '100%' : r && r <= 3 ? '70%' : r && r <= 5 ? '44%' : r ? '20%' : '6%'); b.style.setProperty('--c', r === 1 ? '#f1cd66' : r && r <= 3 ? '#8b938e' : '#3a413d'); b.setAttribute('aria-label', `${q.question} ${r ? `Rank ${r}` : 'Not found'}`); });
     $('top1').textContent = qs.filter(q => q.ranks[now] === 1).length; $('top3').textContent = qs.filter(q => q.ranks[now] && q.ranks[now] <= 3).length;
     [...$('methods').children].forEach((b, i) => b.setAttribute('aria-pressed', String(i === now)));
   };

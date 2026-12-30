@@ -1,4 +1,4 @@
-// The row: one sheet of paper per passage, in document order. Heights are the real scores of the question asked.
+// The row: one line per passage, in document order. Heights are the real scores of the question asked.
 // Under it, the same search as a stack of sheets that comes apart with the scroll.
 import { animate, inView, scroll, still } from '/reveal.js';
 import { trace } from '/trace.js';
@@ -12,7 +12,7 @@ const box = $('field'), cv = $('stalks'), g = cv.getContext('2d'), note = $('not
 let W = 0, H = 0, S = [], data = null, answer = null, by = 'keyword', sweep = Infinity, room = 0, asking = false, mx = -1e4, seen = true, busy = 0;
 
 /* ---------- drawing ---------- */
-const depth = () => W > 700 ? Math.min(190, W * .12) : 62, rise = () => depth() * .42 / H;
+const depth = () => 0, rise = () => 0;
 function size() {
   const d = Math.min(devicePixelRatio || 1, 2); W = box.clientWidth; H = box.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
   if (!data) return; const n = data.file.length, gap = 1.6, step = (W - depth() - (W > 700 ? 96 : 28)) / (n + gap * (data.files.length - 1)); let x = (W > 700 ? 48 : 14) + step / 2;
@@ -96,7 +96,7 @@ document.querySelectorAll('canvas.wave').forEach(c => {
   const paint = t => {
     const r = Math.min((devicePixelRatio || 1) * (c.currentCSSZoom || 1), 2), w = c.clientWidth, h = c.clientHeight; if (!w || !data) return; if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); } k.setTransform(r, 0, 0, r, 0, 0); k.clearRect(0, 0, w, h);
     const n = data.words.length, m = Math.max(...data.words), d = Math.min(230, w * .16), gold = new Set(data.pick === null ? [] : data.kept);
-    paper(k, h, data.words.map((v, i) => { const p = Math.min(1, Math.max(0, grow * 1.8 - i / n * .8)); return { x: -d * .7 + i / n * (w + d * .5), h: (.2 + .42 * v / m + .1 * Math.sin(i / 15 + (still ? 0 : t / 2600))) * (h - d * .42) * (1 - (1 - p) ** 3), file: data.file[i], kind: gold.has(i) ? 1 : 0 }; }), { d, files: data.files.length });
+    paper(k, h, data.words.map((v, i) => { const p = Math.min(1, Math.max(0, grow * 1.8 - i / n * .8)); return { x: (i + .5) / n * w, h: (.2 + .42 * v / m + .1 * Math.sin(i / 15 + (still ? 0 : t / 2600))) * (h - d * .42) * (1 - (1 - p) ** 3), file: data.file[i], kind: gold.has(i) ? 1 : 0 }; }), c.closest('.foot') ? { ink: '#d5d9d6', soft: .22 } : {});
   };
   const tick = t => { if (!on || document.hidden) { going = false; return; } if (data) grow = Math.min(1, grow + .012); paint(t); requestAnimationFrame(tick); };
   const wake = () => { if (still) paint(0); else if (on && !going) { going = true; requestAnimationFrame(tick); } };
